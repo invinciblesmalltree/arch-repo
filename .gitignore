@@ -1,0 +1,7 @@
+/src/
+/pkg/
+/out/
+/released.txt
+*.tar.gz
+*.pkg.tar.*
+*.log

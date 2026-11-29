@@ -1,0 +1,45 @@
+--- a/pkg/application/linux_cgo.c
++++ b/pkg/application/linux_cgo.c
+@@ -1153,3 +1153,22 @@
+ int GetNumScreens(void) {
+     return 0;
+ }
++
++// magpie-gtk4: WebKit renders pages at the divisor of the display's refresh
++// rate nearest 60 (PreferPageRenderingUpdatesNear60FPS, on by default), so
++// 60 on a 180 Hz display. Turned off, pages follow the display.
++// MAGPIE_KEEP_NEAR60=1 keeps WebKit's default, to compare.
++void magpie_native_refresh(WebKitSettings *settings) {
++    if (g_getenv("MAGPIE_KEEP_NEAR60") != NULL) {
++        return;
++    }
++    WebKitFeatureList *features = webkit_settings_get_all_features();
++    gsize n = webkit_feature_list_get_length(features);
++    for (gsize i = 0; i < n; i++) {
++        WebKitFeature *feature = webkit_feature_list_get(features, i);
++        if (g_strcmp0(webkit_feature_get_identifier(feature), "PreferPageRenderingUpdatesNear60FPS") == 0) {
++            webkit_settings_set_feature_enabled(settings, feature, FALSE);
++        }
++    }
++    webkit_feature_list_unref(features);
++}
+--- a/pkg/application/linux_cgo.go
++++ b/pkg/application/linux_cgo.go
+@@ -1248,6 +1248,7 @@
+ 
+ 	// Create web view with settings
+ 	settings := C.webkit_settings_new()
++	C.magpie_native_refresh(settings)
+ 	// WebKitGTK 6.0: webkit_web_view_new_with_user_content_manager() was removed
+ 	// Use create_webview_with_user_content_manager() helper instead
+ 	webView := C.create_webview_with_user_content_manager(manager)
+--- a/pkg/application/linux_cgo.h
++++ b/pkg/application/linux_cgo.h
+@@ -209,4 +209,7 @@
+ 
+ int GetNumScreens(void);
+ 
++// magpie-gtk4: see linux_cgo.c
++void magpie_native_refresh(WebKitSettings *settings);
++
+ #endif // LINUX_CGO_H
