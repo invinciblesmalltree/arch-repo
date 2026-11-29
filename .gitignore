@@ -1,7 +1,12 @@
-/src/
-/pkg/
-/out/
-/released.txt
-*.tar.gz
+# makepkg
+src/
+pkg/
 *.pkg.tar.*
+*.tar.gz
+*.tar.xz
+*.tar.zst
 *.log
+# ci/build.sh
+/out/
+/changed
+/keep.txt

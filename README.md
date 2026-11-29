@@ -1,36 +1,29 @@
-# magpie-gtk4
+# insmtr：自用 Arch Linux 源
 
-[Magpie](https://github.com/yetone/magpie) 的 Arch Linux 包：版本、源码和不自动更新补丁都跟 [archlinuxcn 的 magpie](https://github.com/archlinuxcn/repo/tree/master/archlinuxcn/magpie) 一致，只是改用 **GTK 4 + WebKitGTK 6.0** 构建，并关闭 WebKit 的 `PreferPageRenderingUpdatesNear60FPS`，让界面跟随屏幕刷新率，不再锁在 60 fps。原因和实测见 [yetone/magpie#8116](https://github.com/yetone/magpie/issues/8116)。
+自用修改版软件包的 pacman 源。GitHub Actions 每天 04:17（北京时间）用 [nvchecker](https://github.com/lilydjwg/nvchecker) 检查每个包的上游版本，有新版就在 Arch 容器里构建，发布到本仓库的 `repo` Release。
 
-GitHub Actions 每天检查 archlinuxcn 的版本，有新版就构建并发布到本仓库的 `repo` Release，作为一个 pacman 仓库。
+| 包 | 说明 |
+|---|---|
+| [magpie-gtk4](magpie-gtk4/) | archlinuxcn 的 magpie 改用 GTK 4 / WebKitGTK 6.0 构建，界面跟随屏幕刷新率（[yetone/magpie#8116](https://github.com/yetone/magpie/issues/8116)）。版本跟随 archlinuxcn。 |
 
-## 安装
+## 使用
 
-在 `/etc/pacman.conf` 末尾加上：
+加到 `/etc/pacman.conf`，放在 `[core]` 之前或至少在 `[archlinuxcn]` 之前：同名包 pacman 取最先列出的源。
 
 ```ini
-[magpie-gtk4]
+[insmtr]
 SigLevel = Optional TrustAll
-Server = https://github.com/invinciblesmalltree/magpie-gtk4/releases/download/repo
+Server = https://github.com/invinciblesmalltree/arch-repo/releases/download/repo
 ```
 
-然后：
+包没有签名，来源靠 HTTPS 和 GitHub 账号保证。
 
-```bash
-sudo pacman -Sy magpie-gtk4
-```
+## 加一个包
 
-它和 `magpie` 冲突，安装时会提示移除官方包。以后 `pacman -Syu` 会正常更新它。包没有签名，只靠 HTTPS 和 GitHub 账号保证来源。
+1. 新建目录，目录名就是包名，放 `PKGBUILD` 和补丁。
+2. 在 `nvchecker.toml` 里加同名一节，写上游版本从哪里查（GitHub release、AUR、PyPI、网页正则等）。不加就只在手动改 `pkgver` 时重新构建。
+3. 版本变了还要做别的事（比如同步补丁），放一个可执行的 `update.sh`，参数是新版本号。
 
-也可以自己构建：`git clone` 本仓库后运行 `makepkg -si`。
+删掉目录，下次运行就会把它从源里移除。
 
-## 补丁
-
-- `no-auto-update.patch`：取自 archlinuxcn，禁止 Magpie 自己下载更新替换 `/usr/bin/magpie`。
-- `native-refresh.patch`：打在 Magpie 所用的 Wails v3 上，创建 WebView 时关闭 `PreferPageRenderingUpdatesNear60FPS`。设 `MAGPIE_KEEP_NEAR60=1` 启动可恢复 WebKit 默认，用来对比。
-
-## 回到官方包
-
-```bash
-sudo pacman -S archlinuxcn/magpie
-```
+本次运行里新构建的包互相依赖时，被依赖的包要先发布一次。

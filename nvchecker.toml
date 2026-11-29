@@ -1,0 +1,11 @@
+# One entry per package directory, named like it: where its upstream version is.
+# https://nvchecker.readthedocs.io/en/latest/usage.html#configuration-table
+[__config__]
+oldver = "/tmp/oldver.json"
+newver = "/tmp/newver.json"
+
+# archlinuxcn's magpie, which has already checked that its patch applies.
+[magpie-gtk4]
+source = "regex"
+url = "https://raw.githubusercontent.com/archlinuxcn/repo/master/archlinuxcn/magpie/PKGBUILD"
+regex = "(?m)^pkgver=([0-9][0-9.]*)$"

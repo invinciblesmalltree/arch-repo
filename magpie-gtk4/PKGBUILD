@@ -6,6 +6,8 @@
 # with WebKit's PreferPageRenderingUpdatesNear60FPS turned off, so the UI
 # follows the display's refresh rate instead of 60 fps.
 # https://github.com/yetone/magpie/issues/8116
+# Its version follows archlinuxcn (nvchecker.toml), and update.sh takes
+# archlinuxcn's no-auto-update.patch with it.
 
 pkgname=magpie-gtk4
 _pkgname=magpie
