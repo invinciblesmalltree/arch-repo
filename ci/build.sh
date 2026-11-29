@@ -13,7 +13,8 @@ owner=$(stat -c %u:%g /pkg)
 trap 'chown -R "$owner" /pkg' EXIT
 cd /pkg
 rm -rf out changed keep.txt; mkdir out
-as_builder() { su builder -c "$1"; }
+# build outside /pkg: Go would find its .git, which builder does not own
+as_builder() { su builder -c "export BUILDDIR=/home/builder/build; $1"; }
 
 # the repository as published, so a package can depend on another of its
 if curl -fsSL "$REPO_URL/$db.db.tar.gz" -o "out/$db.db.tar.gz"; then

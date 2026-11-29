@@ -49,7 +49,7 @@ prepare() {
 build() {
   cd "$_pkgname-$pkgver"
   export GOPATH="$srcdir"
-  export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+  export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw -buildvcs=false"
   export CGO_CFLAGS="$CFLAGS"
   export CGO_LDFLAGS="$LDFLAGS"
   # no gtk3 tag: Wails v3 builds on GTK 4 and WebKitGTK 6.0
