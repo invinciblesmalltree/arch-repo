@@ -11,7 +11,7 @@
 
 pkgname=magpie-gtk4
 _pkgname=magpie
-pkgver=0.1.5069
+pkgver=0.1.5130
 pkgrel=1
 pkgdesc='One place to pick every AI coding agent model (GTK4 build, follows the display refresh rate)'
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ options=('!debug')
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/yetone/magpie/archive/refs/tags/v$pkgver.tar.gz"
         no-auto-update.patch
         native-refresh.patch)
-sha256sums=('aa26d7a41ba890ee82a0fe81d2e9bf7f64be6892bc25cbe836776f85c0b9a69e'
+sha256sums=('ffe5cf63966942c8376cc30508197a0596717ee6d434525e99ad14800f5af66a'
             'bc210da9950142064c1f360fbc263aff99bca67a6ee031c7de5afad0ddc37a06'
             '08bd831240e33d8c3cf395ad5c50b4280ebfc947902cd7c0747d7b66f48cb670')
 
