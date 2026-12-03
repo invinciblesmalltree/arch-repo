@@ -1,6 +1,6 @@
 pkgbase = magpie-gtk4
 	pkgdesc = One place to pick every AI coding agent model (GTK4 build, follows the display refresh rate)
-	pkgver = 0.1.5405
+	pkgver = 0.1.5508
 	pkgrel = 1
 	url = https://usemagpie.ai
 	arch = x86_64
@@ -9,15 +9,15 @@ pkgbase = magpie-gtk4
 	makedepends = go
 	depends = gtk4
 	depends = webkitgtk-6.0
-	provides = magpie=0.1.5405
+	provides = magpie=0.1.5508
 	conflicts = magpie
 	conflicts = magpie-bin
 	conflicts = magpie-git
 	options = !debug
-	source = magpie-0.1.5405.tar.gz::https://github.com/yetone/magpie/archive/refs/tags/v0.1.5405.tar.gz
+	source = magpie-0.1.5508.tar.gz::https://github.com/yetone/magpie/archive/refs/tags/v0.1.5508.tar.gz
 	source = no-auto-update.patch
 	source = native-refresh.patch
-	sha256sums = 495287741b704ab11d23d8620efb8545c71211251e259b88974520c9bc4abe97
+	sha256sums = eb1d19ca8c27b00b843d50c16b9385fd9bcea6a4262a2d59de14ca9e9375fde8
 	sha256sums = bc210da9950142064c1f360fbc263aff99bca67a6ee031c7de5afad0ddc37a06
 	sha256sums = 08bd831240e33d8c3cf395ad5c50b4280ebfc947902cd7c0747d7b66f48cb670
 
